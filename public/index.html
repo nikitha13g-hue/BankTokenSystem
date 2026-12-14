@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankFlow | Token Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="brand">Bank<span>Flow.</span></div>
+    <nav>
+        <a href="#customer">Customer</a>
+        <a href="#admin">Admin Dashboard</a>
+    </nav>
+    <div class="status">● System Online</div>
+</header>
+
+<section class="hero">
+    <p class="tag">SMART BANKING EXPERIENCE</p>
+    <h1>Welcome to <span>BankFlow</span></h1>
+    <p>Skip the confusion. Get your token. Wait comfortably.</p>
+</section>
+
+<main>
+    <section class="stats">
+        <div class="stat-card">
+            <p>NOW SERVING</p>
+            <h2 id="serving">--</h2>
+        </div>
+        <div class="stat-card">
+            <p>PEOPLE WAITING</p>
+            <h2 id="waitingCount">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>YOUR WAIT TIME</p>
+            <h2 id="waitTime">0 min</h2>
+        </div>
+    </section>
+
+    <section class="main-grid">
+
+        <div class="panel" id="customer">
+            <div class="panel-heading">
+                <span class="number">01</span>
+                <div>
+                    <h2>Get Your Token</h2>
+                    <p>Enter your details to join the queue.</p>
+                </div>
+            </div>
+
+            <form id="tokenForm">
+                <label>Customer Name</label>
+                <input id="customerName" type="text"
+                       placeholder="Enter your full name" required>
+
+                <label>Select Banking Service</label>
+                <select id="service" required>
+                    <option value="">Choose a service</option>
+                    <option>Cash Deposit</option>
+                    <option>Cash Withdrawal</option>
+                    <option>Account Opening</option>
+                    <option>Passbook Update</option>
+                    <option>Customer Support</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    Generate My Token →
+                </button>
+            </form>
+
+            <div id="tokenResult" class="token-result hidden">
+                <p>YOUR TOKEN NUMBER</p>
+                <h1 id="generatedToken">A101</h1>
+                <p id="tokenMessage">You have joined the queue!</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <span class="number">02</span>
+                <div>
+                    <h2>Queue Status</h2>
+                    <p>Live waiting customer details.</p>
+                </div>
+            </div>
+
+            <div class="queue-list" id="queueList">
+                <p class="empty">No customers waiting.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="panel admin" id="admin">
+        <div class="panel-heading">
+            <span class="number">03</span>
+            <div>
+                <h2>Admin Control Panel</h2>
+                <p>Manage customer tokens and bank services.</p>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <button class="primary-btn" onclick="callNext()">
+                📢 Call Next Customer
+            </button>
+            <button class="secondary-btn" onclick="refreshQueue()">
+                ↻ Refresh Queue
+            </button>
+        </div>
+
+        <div class="current-serving">
+            Currently Serving: <strong id="adminServing">--</strong>
+        </div>
+
+        <p id="adminMessage"></p>
+
+        <h3>Waiting Customers</h3>
+        <div id="adminQueue" class="queue-list">
+            <p class="empty">No customers waiting.</p>
+        </div>
+
+        <div class="cancel-section">
+            <h3>Cancel a Token</h3>
+            <input id="cancelToken" placeholder="Example: A101">
+            <button class="secondary-btn" onclick="cancelToken()">
+                Cancel Token
+            </button>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <h3>BankFlow.</h3>
+    <p>Smart Queue Management System | DSA Project using C</p>
+    <p>Powered by Queue Data Structure (FIFO)</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
